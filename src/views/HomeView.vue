@@ -172,8 +172,13 @@ export default {
         });
     },
     addToOrder: function (event) {
+        if (event.amount > 0){
         this.orderedBurgers[event.name] = event.amount;
         console.log(this.orderedBurgers);
+        }
+        else {
+            delete this.orderedBurgers[event.name]
+        }
     }
   }
 }
